@@ -45,77 +45,77 @@ const Hero = () => {
     articles[nextIndex]
   ];
 
-
   return (
-    <section className="h-screen flex flex-col justify-center items-center gap-10 text-center">
-      {/* Title + Buttons */}
-      <div className="flex flex-col md:flex-row items-center justify-evenly gap-8">
-        <h1 className="font-bold text-5xl md:text-7xl text-white">
+    <section className="min-h-screen flex flex-col justify-center items-center gap-10 text-center px-4 md:px-8">
+      {/* Title */}
+      <div className="flex flex-col items-center justify-center gap-4">
+        <h1 className="font-bold text-4xl sm:text-5xl md:text-7xl text-white">
           Full-Stack Developer
         </h1>
       </div>
 
       {/* About */}
-      <p className="text-white text-lg leading-relaxed max-w-xl">
+      <p className="text-white text-base sm:text-lg leading-relaxed max-w-xl">
         My goal is to write maintainable, clean, and understandable code that
         improves development efficiency and makes the process enjoyable.
       </p>
 
       {/* Social Links */}
-      <div className="flex flex-wrap justify-center gap-4 text-lg">
+      <div className="flex flex-wrap justify-center gap-3 sm:gap-4 text-sm sm:text-base">
         {links.map(({ media, handler }, index) => (
           <a
             key={index}
             href={handler}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${btnBase} px-6 py-2`}
+            className={`${btnBase} px-4 py-2 sm:px-6 sm:py-2`}
           >
             {media}
           </a>
         ))}
       </div>
 
-      {/* Articles Carousel-like Grid */}
-      <div>
-       <h2 className="text-2xl font-bold text-white mb-4">Latest Articles</h2>
-      <div className="flex gap-8 items-center justify-center text-white ">
-        {visibleArticles.map((article, index) => {
-          const isCenter = index === 1; // middle one is always center
-          return (
-            <div
-              key={index}
-              onClick={() => {
-                if (index === 0) {
-                  setCurrentIndex(prevIndex); // go left
-                } else if (index === 2) {
-                  setCurrentIndex(nextIndex); // go right
-                }
-              }}
-              className={`cursor-pointer transition-all duration-300 ${
-                isCenter
-                  ? "w-90 h-60 scale-105 shadow-2xl"
-                  : "w-75 h-48 opacity-70 hover:opacity-100"
-              } bg-gray-900 p-4 rounded-lg shadow-md`}
-            >
-              <h3 className="text-xl font-semibold">{article.title}</h3>
-              <p className="text-slate-500 mt-2 line-clamp-3">
-                {article.description}
-              </p>
-              {isCenter && (
-                <a
-                  href={article.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-500 px-4 py-1 rounded-full bg-slate-100 mt-4 inline-block"
-                >
-                  Read More
-                </a>
-              )}
-            </div>
-          );
-        })}
-      </div>
+      {/* Articles Carousel */}
+      <div className="w-full max-w-6xl">
+        <h2 className="text-xl sm:text-2xl font-bold text-white mb-4">
+          Latest Articles
+        </h2>
+        <div className="flex flex-col sm:flex-row gap-6 items-center justify-center text-white">
+          {visibleArticles.map((article, index) => {
+            const isCenter = index === 1;
+            return (
+              <div
+                key={index}
+                onClick={() => {
+                  if (index === 0) setCurrentIndex(prevIndex);
+                  else if (index === 2) setCurrentIndex(nextIndex);
+                }}
+                className={`cursor-pointer transition-all duration-300 ${
+                  isCenter
+                    ? "w-full sm:w-80 md:w-96 h-56 sm:h-60 scale-105 shadow-2xl"
+                    : "w-full sm:w-64 md:w-72 h-44 sm:h-48 opacity-70 hover:opacity-100"
+                } bg-gray-900 p-4 rounded-lg shadow-md`}
+              >
+                <h3 className="text-lg sm:text-xl font-semibold">
+                  {article.title}
+                </h3>
+                <p className="text-slate-500 mt-2 line-clamp-3 text-sm sm:text-base">
+                  {article.description}
+                </p>
+                {isCenter && (
+                  <a
+                    href={article.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-500 px-3 sm:px-4 py-1 rounded-full bg-slate-100 mt-4 inline-block text-sm sm:text-base"
+                  >
+                    Read More
+                  </a>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
